@@ -1,0 +1,10 @@
+torch
+torchvision
+torcheval
+tensorboard
+matplotlib
+seaborn
+scikit-learn
+pillow
+opencv-python
+numpy

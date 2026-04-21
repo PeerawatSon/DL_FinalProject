@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['Black', 'Broken', 'Immature', 'Insect Damaged', 'Normal']
+
+roboflow:
+  workspace: ratamost
+  project: coffee-bean-v1
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ratamost/coffee-bean-v1/dataset/2

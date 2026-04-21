@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    image: coffee-bean-classifier:latest
+    container_name: coffee-bean-app
+    volumes:
+      - .:/app
+    ports:
+      - "6006:6006" # TensorBoard
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0} # Support for X11 forwarding
+      - QT_X11_NO_MITSHM=1
+    stdin_open: true
+    tty: true
+    # GPU support for Linux/NVIDIA (Uncomment below if using)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  tensorboard:
+    image: coffee-bean-classifier:latest
+    container_name: coffee-bean-tensorboard
+    volumes:
+      - .:/app
+    ports:
+      - "6007:6006" # Expose on 6007 if app is using 6006
+    command: ["tensorboard", "--logdir", "Iteration3/runs", "--host", "0.0.0.0"]
+    depends_on:
+      - app
